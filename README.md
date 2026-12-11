@@ -1,46 +1,45 @@
-# SonicPrint
+# Musiclysis
 
-**Decode an artist's sonic fingerprint, then brief an AI music tool to make something original in the same lane.**
+**One stop to analyse your favourite artist's best songs and turn them into a prompt.**
 
-SonicPrint measures a folder of tracks (tempo, key, loudness, spectrum, energy shape), checks what relates to view counts, and turns the result into a Suno prompt, lyrics structure and release checklist. It ships as a command-line script and as a Claude skill.
+Musiclysis separates an artist's hit songs into vocals, drums, bass and instruments, measures every part (when each enters, how the bass is built, how far back the vocal sits, how sparse the drums are, the chord loop, loudness), mines what listeners say in the comments, and writes a one-pass Suno prompt where every word maps to a measurement. It ships as command-line scripts and as a Claude skill.
 
-> **Honest result from the first run:** across 51 tracks, almost nothing in the audio predicted views (only "louder masters had fewer views" was meaningful). SonicPrint gives you a measured *style fingerprint* and a clean *brief*. It does not make a song go viral. Read [docs/LEARNINGS.md](docs/LEARNINGS.md).
+## Pipeline
+```
+hits + originals ─▶ fingerprint.py ─▶ demucs (stems) ─▶ stemlab.py ─┐
+top comments ───────────────────────────────▶ comments.py ──────────┼─▶ make_prompt.py ─▶ Suno ─▶ check_song.py
+verified genre (artist tags + references) ──────────────────────────┘
+```
 
 ## Quick start
 ```bash
-git clone https://github.com/Knowasiak/sonicprint && cd sonicprint
-pip install -r requirements.txt      # needs ffmpeg installed too
-python scripts/sonicprint.py ./audio --views views.csv
+git clone https://github.com/Knowasiak/musiclysis && cd musiclysis
+pip install -r requirements.txt            # also needs ffmpeg
+python -m demucs -n htdemucs -o stems ./audio/*
+python scripts/stemlab.py stems/htdemucs ./audio/*
+python scripts/comments.py ./comments/*.info.json
+python scripts/make_prompt.py stemlab.json --genre "atmospheric wave" \
+    --mood "emotional night drive, melancholic, cinematic" --vocal "airy female vocal" \
+    --anchor <most-viewed-track-id> --out prompt
+python scripts/check_song.py my_take.mp3 --targets prompt/targets.json
 ```
-`views.csv`:
-```csv
-file,views
-track-one.mp3,1200000
-track-two.mp3,310000
-```
-Outputs `sonicprint-out/features.csv`, `summary.json` and `report.md`.
 
 ## What's inside
 | Path | What |
 |---|---|
-| `scripts/sonicprint.py` | the analyzer |
-| `skills/sonicprint/SKILL.md` | Claude skill (copy the folder to `~/.claude/skills/`) |
-| `docs/WORKFLOW.md` | the 10-step process |
-| `docs/LEARNINGS.md` | findings, measurement gotchas, Suno tips, rights and platform notes |
-| `prompts/wave-vocal-v7.md` | recipe built from stem-level measurements (target table, Stage A/B, one-pass option) |
-| `scripts/stemlab.py` | stem-level analysis after Demucs separation |
-| `scripts/comments.py` | listener comment mining (themes, quoted timestamps, regions) |
-| `docs/REFERENCE-wave-hardwave.md` | genre reference with sources (verify genre first) |
-| `scripts/check_song.py` | compares a generated song with the template |
-| `scripts/make_seed_hook.py` | renders seed hooks, with `--beat` a trap groove, to upload to Suno |
+| `BLUEPRINT.md` | the 10-step procedure and the rules that decided success |
+| `scripts/fingerprint.py` | whole-track medians (tempo, key, loudness, spectrum, energy) and what relates to views |
+| `scripts/stemlab.py` | stem-level measurements after Demucs separation |
+| `scripts/comments.py` | listener themes by likes, quoted timestamps, regions |
+| `scripts/make_prompt.py` | turns the measurements into Style, Exclude, a directed lyric panel and a target table |
+| `scripts/check_song.py` | checks a generated song against the targets |
+| `skills/musiclysis/SKILL.md` | Claude skill (copy the folder to `~/.claude/skills/`) |
+| `examples/wave-night-drive/` | a worked example whose prompt was confirmed to work |
 
-## Rules this project follows
-- No artist names in prompts. Describe the sound.
-- Never publish the analysed audio; share numbers and methods only.
-- Disclose AI use, use a paid Suno plan, and add human work for copyright.
-- No promises about virality or income.
+## Honest limits
+- Measurements give you the artist's sound and structure. They do not guarantee views; in our run almost no audio feature predicted view counts. Hooks, release and audience still decide.
+- Kick vs snare placement and hook repeat counts are not measured reliably, so they are not reported.
+- Use audio you may analyse, never publish it, never name the artist in prompts, and write original lyrics. Disclose AI use where platforms ask.
 
 ## Credit
-Created by **[SkuixStudios](https://www.youtube.com/@skuixstudios)**. MIT licensed: keep the copyright notice, and if you build on SonicPrint please credit "SonicPrint by SkuixStudios" with a link to this repo. See [CITATION.cff](CITATION.cff).
-
-Not legal advice. Platform and AI-music rules change quickly; check current terms.
+Created by **[SkuixStudios](https://www.youtube.com/@skuixstudios)**. MIT licensed: keep the copyright notice, and please credit "Musiclysis by SkuixStudios" with a link to this repo. See `CITATION.cff`.

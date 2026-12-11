@@ -1,9 +1,14 @@
 __pycache__/
 *.pyc
-sonicprint-out/
+fingerprint-out/
+stems/
+prompt/
+stemlab.json
 audio/
+comments/
 *.wav
 *.flac
 *.mp3
 *.m4a
+*.webm
 .DS_Store

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""SonicPrint: measure the sonic fingerprint of an artist from a folder of audio files.
+"""Musiclysis fingerprint: measure the sonic fingerprint of an artist from a folder of audio files.
 
 Usage:
-  python scripts/sonicprint.py ./audio                       # fingerprint only
-  python scripts/sonicprint.py ./audio --views views.csv     # also test what relates to views
+  python scripts/fingerprint.py ./audio                       # fingerprint only
+  python scripts/fingerprint.py ./audio --views views.csv     # also test what relates to views
 
 views.csv has two columns: file,views   (file = file name with or without extension)
-Outputs (in --out, default ./sonicprint-out): features.csv, summary.json, report.md
+Outputs (in --out, default ./fingerprint-out): features.csv, summary.json, report.md
 Needs: ffmpeg on PATH, and `pip install -r requirements.txt`.
 """
 import argparse, csv, json, re, subprocess, warnings
@@ -94,7 +94,7 @@ def med(rows, k):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("folder"); ap.add_argument("--views"); ap.add_argument("--out", default="sonicprint-out")
+    ap.add_argument("folder"); ap.add_argument("--views"); ap.add_argument("--out", default="fingerprint-out")
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     files = sorted(p for p in Path(a.folder).rglob("*") if p.suffix.lower() in AUDIO)
@@ -114,7 +114,7 @@ def main():
                "key_counts": Counter(r["key"] for r in rows).most_common(5),
                "tempo_counts": Counter(round(r["tempo_fold"]) for r in rows).most_common(5),
                "minor_share": round(float(np.mean([r["key"].endswith("minor") for r in rows])), 2)}
-    lines = [f"# SonicPrint report\n", f"{len(rows)} tracks analysed ({len(bad)} failed).\n", "## Fingerprint (medians)\n"]
+    lines = [f"# Musiclysis fingerprint report\n", f"{len(rows)} tracks analysed ({len(bad)} failed).\n", "## Fingerprint (medians)\n"]
     lines += [f"- {c}: {summary['median'][c]:.2f}" if summary['median'][c] is not None else f"- {c}: n/a" for c in nums]
     lines += [f"- most common keys: {summary['key_counts']}", f"- most common tempos (120-180 fold): {summary['tempo_counts']}", f"- minor share: {summary['minor_share']}\n"]
     ranked = [r for r in rows if r["views"] is not None]
