@@ -1,0 +1,57 @@
+# Learnings: making music "in an artist's style" with data and Suno
+
+Written 10 Dec 2026 by SkuixStudios after measuring 51 tracks by one wave producer and building a Suno brief from the result. Policies and tool behaviour change quickly; items marked (verify) came from press or secondary sources.
+
+## 1. The honest headline
+- **Audio features did not predict views.** Across 51 tracks, 18 measurements (tempo, key, brightness, spectrum, intro length, vocal presence and more) were tested against views. Only one had a real signal: **louder masters had fewer views** (rho about -0.35, p about 0.01). The rest were noise.
+- **Views follow exposure, not just sound.** The producer's biggest hits were remixes of existing vocal songs. A new original song can copy the fingerprint but has to win on its own hook and its own distribution.
+- **Nobody can promise "viral".** What the data gives you is a *style fingerprint* (where successful tracks sit) and a *brief*. The hook, release timing and promotion decide the rest.
+
+## 2. What the fingerprint looked like (one wave producer, n = 51)
+| Measure | Top 10 by views | Note |
+|---|---|---|
+| Tempo | median about 129 BPM (136 and 129 most common in the top 20) | wave is usually felt in half-time, about 65-72 BPM |
+| Key | C# minor most common at the top | 70% of all tracks were minor, so minor alone says nothing |
+| Length | about 3 min 20 s | |
+| Time to full energy | about 17 s | the #1 track took about 31 s |
+| Share of track at full energy | about 50% (the #1 track about a third) | restraint leaves room for the vocal |
+| Loudness | median about -9.7 LUFS | louder masters had fewer views |
+| Brightness | spectral centroid about 2.0 kHz | |
+| Spectrum | bass-heavy | |
+
+## 3. Measurement gotchas (save yourself a day)
+- `librosa.beat.beat_track` is coarse. It returns values like 117.5, 129.2, 136.0, 143.6 and often lands on half or double time. Report a folded value (120-180) and the raw one, and treat both as rough.
+- `librosa.pyin` for a vocal-register estimate hit its minimum-frequency floor (130 Hz) on many tracks. Do not trust pitch numbers from it on full mixes.
+- Key by Krumhansl-Schmuckler on harmonic chroma is decent; keep the confidence score and ignore low-confidence keys.
+- Use ffmpeg `ebur128` for LUFS and LRA, not an RMS guess.
+- A band-power share over the whole spectrum is dominated by bass. Compare tracks to each other, not to a reference.
+- With n = 51 and 18 features, about one feature looks "significant" by chance. Say so in every report.
+- Small bug that cost a rerun: `librosa.feature.rms(S=...)` expects a frame length matching the spectrogram. Compute the band envelope directly instead.
+
+## 4. How a Suno brief works
+- **Style box:** genre, tempo, key, vocal character, mix character, structure hint. Roughly 600-900 characters. Tempo and key are *soft* hints; Suno follows them loosely.
+- **Lyrics box:** write structure tags in square brackets (`[Intro: ...]`, `[Chorus: ...]`) with plain-language arrangement notes. This is how you control energy and vocal closeness.
+- **Exclude styles:** name what you do not want (`dubstep, wobble bass, vocal chops`). It matters as much as the style box.
+- **Sliders:** Weirdness about 30% and Style influence about 75% kept results on genre.
+- **Never name artists.** It risks the prompt being blocked, and imitation of a real artist's voice or tracks is a legal and ethical problem. Describe the *sound* instead.
+- Generate 8-10 versions. Pick the one whose hook you can hum after hearing it twice.
+
+## 5. Designing for repeat listening
+- Research on replayed songs points to melody, beat and **bittersweet mixed emotions** as the drivers ([University of Michigan](https://src.isr.umich.edu/news/listening-to-the-same-songs-on-a-loop/)). Earworms need some repetition, plus familiarity and recency.
+- Practical rules used: a hook of two short lines repeated, simple words, the chorus returns four times, the outro returns to the intro so the track loops without a seam, and the drums thin out in verse 2 so the chorus feels bigger.
+
+## 6. Rights, platforms and money (verify before relying)
+- **Suno:** paid plan needed for commercial use; free-plan songs are personal use only. Commercial rights reportedly depend on downloading each song through Suno within the plan allowance (since Sept 2026) (verify). Commercial rights are not copyright ([Suno help](https://help.suno.com/en/articles/2416769)).
+- **Copyright:** purely prompted output generally has no human author, so it may not be protectable. Add human work (your own melody, arrangement, mixing, mastering) and keep project files and prompts.
+- **Content ID:** needs exclusive rights to everything in the file. Some distributors refuse AI tracks (verify).
+- **Distribution:** distributors such as DistroKid accept AI-assisted music with disclosure and full rights; Spotify shows AI disclosures in credits and filters spam ([Spotify](https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/)).
+- **YouTube:** channels with many near-identical template videos can lose monetization under the inauthentic-content policy. Press reports in Dec 2026 say fully AI-made tracks are being excluded from music subscription revenue (verify).
+- Disclose AI use honestly everywhere it is asked.
+
+## 7. Checking whether a channel is AI-made (what you can and cannot prove)
+Read-only signs: no artist credits, invented-sounding track titles, no footage credit, very regular output, no AI label. These are **hints, not proof**. You cannot confirm from metadata alone; say "looks like", not "is". Do not accuse people.
+
+## 8. Process lessons
+- Look at your own audio before theorising. Local source files plus a catalogue of views were enough for a real analysis in about two minutes of compute.
+- Test one track end to end before running the batch; a bug failed all 51 tracks on the first run.
+- Report what the data did not show. It is the most useful finding.
