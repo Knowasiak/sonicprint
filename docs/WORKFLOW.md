@@ -6,7 +6,7 @@
    - Open `features.csv` for per-track values.
 3. **Sanity-check the numbers.** Tempo is rough and may be half or double time. Key has a confidence score. Ignore any single "significant" correlation unless it is strong and repeats.
 4. **Write the fingerprint in words.** Tempo band, key leaning, length, time to full energy, loudness, brightness, bass weight, vocal style. Keep only traits that are shared by most top tracks.
-5. **Brief Suno.** Fill the three boxes (see `prompts/wave-vocal-v3.md`): short Style (about 12 tags), a directed lyric panel (tags of 8-14 words: section | instruments | vocal | energy), Exclude. No artist names. **Time the lyrics:** about 7 s per two-bar line, first [Chorus] by 0:15-0:30.
+5. **Brief Suno.** Fill the three boxes (see `prompts/wave-vocal-v4.md`): short Style (about 12 tags), a directed lyric panel (tags of 8-15 words: section | bar count | instruments | vocal | energy), Exclude. No artist names. **Time the lyrics:** about 7 s per two-bar line, first [Chorus] by 0:15-0:30.
 6. **Design the hook.** Two short lines, repeated. Bittersweet tone. Chorus returns four times. Outro returns to the intro so it loops.
 7. **Generate 10 versions.** Score each, delete anything under 4/5, then run `python scripts/check_song.py` on the keepers. Test the top two on a few listeners.
 8. **Add human work.** Replace or rewrite the lead, arrange and master. Target about -9 to -10 LUFS (Suno exports run hotter).
