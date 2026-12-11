@@ -60,7 +60,7 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - **Full energy arrived at 1:17, not 0:16.** The lyrics had an 8-bar instrumental intro, a 4-line verse and a pre-chorus before the first chorus. Suno follows lyric order literally and a two-bar line takes about 7 s, so the drop landed at about 75 s. **Count lines before the first [Chorus].** Aim for the first drop at 0:15-0:30.
 - **Form is a shared template, not the differentiator.** Across 51 tracks, hits and misses had the same form: bass in at about 0:16, 2-3 drops of about 48 s, 2 breaks of about 18 s, first break at about 1:05-1:20. The three biggest tracks began with the vocal at second 0 and no bass for 14-30 s, and kept the vocal in the drops. Copy the template; win on the hook, the vocal and the emotion.
 - **Too many tags average out.** A 30-descriptor style box with conflicting words ("restrained drums" and "hard drop") gives a generic mix. Use about 12 priority tags, genre first.
-- **Long bracket notes get ignored or sung.** Use short tags: `[Verse 1]`, `[Chorus]`, `[Break]`, `[Bridge - whisper]`.
+- **Bare tags leave the arrangement undirected; very long ones get sung.** Use directed tags of about 8-14 words: `[Chorus | beat and sub bass hit, crash splash, lead plays the hook, layered vocal]`. Say section | instruments | vocal | energy. If Suno sings a tag, cut it to 4-5 words.
 - **Generic lyrics sound like slop.** Use concrete images and one short, repeatable hook line with an open vowel, not "streetlights and rain".
 - **Audio fidelity is partly the model.** Expect to regenerate 10 times, extract stems, keep the vocal and rebuild weak drums and bass by hand.
 - **Measure outputs.** `scripts/check_song.py` compares a generated track with the template (when bass arrives, drop and break lengths, loudness). It cannot judge whether a hook is good; a human listen decides that.
@@ -70,3 +70,9 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - **Never put your own brakes in the style box.** Words like "restrained", "sparse", "drumless intro" and "3 minute 20 second" are obeyed literally and make the song timid. Say what you want, not what to hold back.
 - **Check the duration.** We asked for 3:20 and got 3:07.6. Length tags do not control length; lyric length does.
 - **You cannot analyse a logged-out stream.** Suno's public player muffles the audio after about 10 seconds (`muffleAfter=10` in the segment request) and the CDN file returns 403 without your session. Do not try to get around that. Download your own song from your Suno account (song menu, Download, MP3 or WAV), put it in a folder, then run `python scripts/check_song.py`.
+
+## 11. The lyric panel is where the arrangement lives
+- Put the arrangement in the lyric panel, not the style box: where the beat starts, build-up, splash (crash cymbal on the first beat of the drop), build-down, break, an **instrumental hook pass** (the lead plays the chorus melody alone), and a counter-melody in the longest chorus.
+- Timing is controlled by counting lines: about 7 s per lyric line, about 4 s for a tag with no lyric. First chorus at about 0:18 means: one intro line, one verse line, one build-up tag.
+- Suno treats tags as hints. Obedience is partial. Always check the result with `check_song.py` and by ear.
+- Full worked panel: `prompts/wave-vocal-v3.md`.

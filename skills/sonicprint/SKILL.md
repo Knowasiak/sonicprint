@@ -14,7 +14,7 @@ Turn "make something like this artist" into measured facts plus an original brie
 4. **Read `report.md`.** Note medians for tempo (raw and 120-180 fold), key counts, LUFS, length, time to full energy, high-energy share, centroid, band shares. Tempo is rough and often half or double time. Key has a confidence score.
 5. **Be honest about statistics.** Many features, small n: expect about 5% of them to look significant by chance. Say which findings are weak. In the reference run, only louder masters correlating with fewer views was meaningful; the rest was noise.
 6. **Write the fingerprint in words,** keeping only traits shared by most top tracks.
-7. **Write the Suno brief** (see `prompts/wave-vocal-v2.md`). Time the lyrics: a two-bar line is about 7 s, and the first [Chorus] must arrive by 0:15-0:30. Use short tags only and about 12 style tags:
+7. **Write the Suno brief** (see `prompts/wave-vocal-v3.md`). Time the lyrics: a two-bar line is about 7 s, and the first [Chorus] must arrive by 0:15-0:30. Put the arrangement in the lyric panel with directed tags of 8-14 words (section | instruments | vocal | energy), and keep the style box to about 12 tags:
    - Style of Music: genre, tempo as a soft hint, key as a soft hint, vocal character, mix character, structure hint.
    - Lyrics: original words with bracketed structure tags for energy and vocal closeness.
    - Exclude styles: what to avoid.
@@ -33,4 +33,4 @@ Turn "make something like this artist" into measured facts plus an original brie
 - Do not claim a track or channel "is AI" from metadata alone; say "looks like" and list the signs.
 
 ## References in this repo
-`docs/WORKFLOW.md` (steps), `docs/LEARNINGS.md` (findings, gotchas, rights), `prompts/wave-vocal-v2.md` (worked example), `scripts/check_song.py`, `scripts/make_seed_hook.py`.
+`docs/WORKFLOW.md` (steps), `docs/LEARNINGS.md` (findings, gotchas, rights), `prompts/wave-vocal-v3.md` (worked example), `scripts/check_song.py`, `scripts/make_seed_hook.py`.
