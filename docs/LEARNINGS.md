@@ -75,7 +75,7 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - Put the arrangement in the lyric panel, not the style box: where the beat starts, build-up, splash (crash cymbal on the first beat of the drop), build-down, break, an **instrumental hook pass** (the lead plays the chorus melody alone), and a counter-melody in the longest chorus.
 - Timing is controlled by counting lines: about 7 s per lyric line, about 4 s for a tag with no lyric. First chorus at about 0:18 means: one intro line, one verse line, one build-up tag.
 - Suno treats tags as hints. Obedience is partial. Always check the result with `check_song.py` and by ear.
-- Full worked panel: `prompts/wave-vocal-v3.md`.
+- Full worked panel: `prompts/wave-vocal-v4.md`.
 
 ## 12. Suno cannot read a timing table: write bars into the tags
 - Suno only sees the pasted text. Clock times ("0:15") and a table of timings do nothing. What it can use: section order, words in the tag, **bar counts** (`[Intro | 2 bars, ...]`), and the number of lyric lines in a section.

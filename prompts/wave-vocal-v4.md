@@ -72,7 +72,7 @@ I'm still driving you home
 
 [End]
 ```
-Bars: intro 2, verse 2, **beat starts after 4 bars (about 0:15)**, chorus 12, hook 2, build-down 1, break 4, build-up 2, chorus 12, build-down 1, bridge 4, build-up 1, final chorus 8, outro 2 = 55 bars = about 3:32 at 3.85 s per bar.
+Bars: intro 2, verse 2, **beat starts after 4 bars (about 0:15)**, chorus 12, hook 2, build-down 1, break 4, build-up 2, chorus 12, build-down 1, bridge 4, build-up 1, final chorus 8, outro 2 = 53 bars = about 3:24 at 3.85 s per bar.
 
 ## Method 2: build it in segments (the reliable way to control timing)
 Suno cannot be told "start the beat at 0:15", but it will honor where a clip ends. Build the song in pieces so each piece's length is yours:
