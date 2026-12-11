@@ -19,11 +19,13 @@ Turn "make something like this artist" into measured facts plus an original brie
    - Lyrics: original words with bracketed structure tags for energy and vocal closeness.
    - Exclude styles: what to avoid.
    - Settings: Weirdness about 30%, Style influence about 75%, generate 8-10 versions.
-8. **Check the output:** `python scripts/check_song.py song.mp3`. Fix anything marked FIX (usually the drop arriving late). Only a human listen judges the hook.
+8. **Read the result page, then check the file.** Compare the style text Suno stored with what you pasted (an auto-expand feature rewrites it), and confirm the duration. Logged-out playback is muffled and the CDN blocks direct download, so use the user's own download (song menu, Download) and then: `python scripts/check_song.py song.mp3`. Fix anything marked FIX (usually the drop arriving late). Only a human listen judges the hook.
 9. **Hook design:** two short lines, repeated; bittersweet tone; chorus returns four times; outro returns to the intro so it loops.
 10. **Release checklist:** paid Suno plan, download through Suno, add human work for copyright, master to about -9 to -10 LUFS, disclose AI use to the distributor and YouTube, upload private first.
 
 ## Hard rules
+- Never bypass a site's access controls (403s, muffled previews, spoofed headers) to fetch audio. Ask the user to download their own file.
+- Never put limiting words in the style box ("restrained", "sparse", "drumless intro", a length in minutes). Suno obeys them literally.
 - Never put artist names, lyrics, or voice imitation in the prompt. Describe the sound instead.
 - Never share or publish the analysed audio. Share only numbers and methods.
 - Never promise viral results or income. Say what the data did and did not show.

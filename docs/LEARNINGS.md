@@ -64,3 +64,9 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - **Generic lyrics sound like slop.** Use concrete images and one short, repeatable hook line with an open vowel, not "streetlights and rain".
 - **Audio fidelity is partly the model.** Expect to regenerate 10 times, extract stems, keep the vocal and rebuild weak drums and bass by hand.
 - **Measure outputs.** `scripts/check_song.py` compares a generated track with the template (when bass arrives, drop and break lengths, loudness). It cannot judge whether a hook is good; a human listen decides that.
+
+## 10. Reading a Suno result (what we learned from a real v1 song)
+- **The song page shows the style text Suno actually used.** For our first song it was a long rewritten paragraph that repeated our own limiting words ("eight-bar drumless loop intro", "sparse snappy snare and restrained drums") and added things we never asked for ("half-spoken talk-sing", "doubled hooks"). If the stored style text differs from what you pasted, an enhance or auto-expand feature is on. Turn it off.
+- **Never put your own brakes in the style box.** Words like "restrained", "sparse", "drumless intro" and "3 minute 20 second" are obeyed literally and make the song timid. Say what you want, not what to hold back.
+- **Check the duration.** We asked for 3:20 and got 3:07.6. Length tags do not control length; lyric length does.
+- **You cannot analyse a logged-out stream.** Suno's public player muffles the audio after about 10 seconds (`muffleAfter=10` in the segment request) and the CDN file returns 403 without your session. Do not try to get around that. Download your own song from your Suno account (song menu, Download, MP3 or WAV), put it in a folder, then run `python scripts/check_song.py`.
