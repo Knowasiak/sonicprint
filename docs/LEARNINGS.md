@@ -75,13 +75,13 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - Put the arrangement in the lyric panel, not the style box: where the beat starts, build-up, splash (crash cymbal on the first beat of the drop), build-down, break, an **instrumental hook pass** (the lead plays the chorus melody alone), and a counter-melody in the longest chorus.
 - Timing is controlled by counting lines: about 7 s per lyric line, about 4 s for a tag with no lyric. First chorus at about 0:18 means: one intro line, one verse line, one build-up tag.
 - Suno treats tags as hints. Obedience is partial. Always check the result with `check_song.py` and by ear.
-- Full worked panel: `prompts/wave-vocal-v4.md`.
+- Full worked panel: `prompts/wave-vocal-v5.md`.
 
 ## 12. Suno cannot read a timing table: write bars into the tags
 - (Corrected in section 13: bar counts did not control timing.) Suno only sees the pasted text. Clock times ("0:15") and a table of timings do nothing. What it can use: section order, words in the tag, **bar counts** (`[Intro | 2 bars, ...]`), and the number of lyric lines in a section.
 - **Calibration from our first song:** 8 bars intro + 4 verse lines + 2 pre-chorus lines (about 20 bars) put full energy at 1:17, so about 3.85 s per bar, about 7.7 s per two-bar lyric line (a half-time feel). One data point: verify on every result.
 - To start the beat at about 15 s, put only about 4 bars before the first chorus and write "beat and bass hit on beat one" in the chorus tag. Put the build-up cue inside the last bar of the verse tag.
-- **Segmented build (most reliable):** generate the first section as its own clip, then Extend with the next lyrics. Each segment's length is under your control. Full panel and steps: `prompts/wave-vocal-v4.md`.
+- **Segmented build (most reliable):** generate the first section as its own clip, then Extend with the next lyrics. Each segment's length is under your control. Full panel and steps: `prompts/wave-vocal-v5.md`.
 
 ## 13. v4 failed twice: EDM vocabulary and wrong timing (reported after listening)
 - **Genre words decide the genre.** A prompt full of "build-up, riser, snare roll, reverse cymbal swell, crash splash, drop" with a 136 BPM tempo and no trap words produced house/dubstep/EDM background music. For wave or dark melodic trap use trap words: `trap drums`, `heavy 808 with slides`, `rolling hi-hats`, `ambient pads`, `glassy pluck melody`, `dark melodic trap`. Avoid EDM section words in the lyric panel (use Verse, Chorus, Break, Pre-Chorus, Bridge, Outro and say what the 808, hats and vocal do).
