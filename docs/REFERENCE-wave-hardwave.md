@@ -13,5 +13,5 @@ Lesson: we wrote four prompts in the wrong genre because we assumed instead of c
 - Vocals present from second 0; bass at 14-30 s; 2-3 drops of about 48 s; 2 breaks of about 18 s.
 
 ## Suno vocabulary to use / avoid
-Use: wave, hardwave, atmospheric melodic bass music, reese bass, heavy sub bass, punchy kick, trap hi-hats, trance-style arpeggio, euphoric melodic lead, ambient pads, ethereal choir, minor key.
+Use (updated after the stem deep dive, LEARNINGS section 15): atmospheric wave, deep clean sub bass, sparse drums, soft hi-hats, lush ambient pads throughout, distant reverb-soaked vocal low in the mix, bittersweet minor-to-major chords. The generic genre definition mentions reese bass and fast hi-hats, but the vocal hits we measured used a clean sine sub and almost no hi-hat rolls.
 Avoid: build-up, riser, snare roll, crash splash, drop (EDM words); plain "dark melodic trap" or "808 slides" as the genre; "choir" in Exclude (choral textures are part of the sound).

@@ -27,7 +27,9 @@ Outputs `sonicprint-out/features.csv`, `summary.json` and `report.md`.
 | `skills/sonicprint/SKILL.md` | Claude skill (copy the folder to `~/.claude/skills/`) |
 | `docs/WORKFLOW.md` | the 10-step process |
 | `docs/LEARNINGS.md` | findings, measurement gotchas, Suno tips, rights and platform notes |
-| `prompts/wave-vocal-v6.md` | two-stage recipe: soulful vocal source, then wave production |
+| `prompts/wave-vocal-v7.md` | recipe built from stem-level measurements (target table, Stage A/B, one-pass option) |
+| `scripts/stemlab.py` | stem-level analysis after Demucs separation |
+| `scripts/comments.py` | listener comment mining (themes, quoted timestamps, regions) |
 | `docs/REFERENCE-wave-hardwave.md` | genre reference with sources (verify genre first) |
 | `scripts/check_song.py` | compares a generated song with the template |
 | `scripts/make_seed_hook.py` | renders seed hooks, with `--beat` a trap groove, to upload to Suno |

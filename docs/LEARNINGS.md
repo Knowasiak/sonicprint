@@ -75,13 +75,13 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - Put the arrangement in the lyric panel, not the style box: where the beat starts, build-up, splash (crash cymbal on the first beat of the drop), build-down, break, an **instrumental hook pass** (the lead plays the chorus melody alone), and a counter-melody in the longest chorus.
 - Timing is controlled by counting lines: about 7 s per lyric line, about 4 s for a tag with no lyric. First chorus at about 0:18 means: one intro line, one verse line, one build-up tag.
 - Suno treats tags as hints. Obedience is partial. Always check the result with `check_song.py` and by ear.
-- Full worked panel: `prompts/wave-vocal-v6.md`.
+- Full worked panel: `prompts/wave-vocal-v7.md`.
 
 ## 12. Suno cannot read a timing table: write bars into the tags
 - (Corrected in section 13: bar counts did not control timing.) Suno only sees the pasted text. Clock times ("0:15") and a table of timings do nothing. What it can use: section order, words in the tag, **bar counts** (`[Intro | 2 bars, ...]`), and the number of lyric lines in a section.
 - **Calibration from our first song:** 8 bars intro + 4 verse lines + 2 pre-chorus lines (about 20 bars) put full energy at 1:17, so about 3.85 s per bar, about 7.7 s per two-bar lyric line (a half-time feel). One data point: verify on every result.
 - To start the beat at about 15 s, put only about 4 bars before the first chorus and write "beat and bass hit on beat one" in the chorus tag. Put the build-up cue inside the last bar of the verse tag.
-- **Segmented build (most reliable):** generate the first section as its own clip, then Extend with the next lyrics. Each segment's length is under your control. Full panel and steps: `prompts/wave-vocal-v6.md`.
+- **Segmented build (most reliable):** generate the first section as its own clip, then Extend with the next lyrics. Each segment's length is under your control. Full panel and steps: `prompts/wave-vocal-v7.md`.
 
 ## 13. v4 failed twice: EDM vocabulary and wrong timing (reported after listening)
 - **Genre words decide the genre.** A prompt full of "build-up, riser, snare roll, reverse cymbal swell, crash splash, drop" with a 136 BPM tempo and no trap words produced house/dubstep/EDM background music. For wave or dark melodic trap use trap words: `trap drums`, `heavy 808 with slides`, `rolling hi-hats`, `ambient pads`, `glassy pluck melody`, `dark melodic trap`. Avoid EDM section words in the lyric panel (use Verse, Chorus, Break, Pre-Chorus, Bridge, Outro and say what the 808, hats and vocal do).
@@ -94,6 +94,18 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 ## 14. The genre was wrong, and the soul is in the source vocal
 - **Verify the genre first.** The artist's own metadata called the music hardwave / wave / eurobass; we had assumed trap. See `docs/REFERENCE-wave-hardwave.md`. Never write a style box before reading the artist's tags and one reference.
 - **Soul comes from the source.** The most famous tracks of the producer we studied were remixes of existing, emotionally loved vocal songs, produced into wave. Asking Suno to invent the emotion and the genre in one pass gives generic results.
-- **Two stages:** (A) get a soulful vocal song from Suno in a genre it handles well (intimate dark pop ballad), export the vocal; (B) produce it into wave yourself (reese bass, trap hats, trance-style arp, atmosphere), where you control timing and genre. Full recipe: `prompts/wave-vocal-v6.md`.
+- **Two stages:** (A) get a soulful vocal song from Suno in a genre it handles well (intimate dark pop ballad), export the vocal; (B) produce it into wave yourself (reese bass, trap hats, trance-style arp, atmosphere), where you control timing and genre. Full recipe: `prompts/wave-vocal-v7.md`.
 - Choral and requiem textures are part of the sound; do not exclude "choir".
 - Do not sample other artists' copyrighted vocals; use your own Stage A vocal.
+
+## 15. Stem-level deep dive: what the hits are made of (supersedes earlier guesses)
+Method: Demucs stems (vocals, drums, bass, other) of 6 top tracks plus the 2 original songs that were remixed; Essentia tempo/key; pitch tracking on isolated vocal and bass; chord templates; EBU R128 loudness; 3,200+ top comments. Tools: `scripts/stemlab.py`, `scripts/comments.py`.
+- **The remix method (2 original/remix pairs):** tempo kept from the source; key moved up about 2 semitones on the biggest hit; original beat removed and the vocal left alone over a pad for about 30 s; vocal pushed 7-9 dB further back (13 dB under the instruments in drops, vs about 5 dB in the originals); bass replaced by a clean sine sub; re-harmonised to a short loop.
+- **Bass:** clean, deep sine-like sub on the vocal hits (harmonic ratio 0.005-0.015, about 35-41 Hz), few glides. Not reese, not 808 slides. (Earlier sections guessed reese and 808 slides; both were wrong for the vocal hits.)
+- **Drums:** kick about 0.3-0.6 per beat (no four-on-the-floor), eighth-note hats, hi-hat rolls almost absent (0-12%), drums silent 25-45% of the song. (Earlier "rolling hi-hats" was wrong.)
+- **Vocal:** low-mid register (median about A3-B3), narrow range, soft, far back in the mix.
+- **Atmosphere:** pads/leads active 87-99% of the time. **Harmony:** short loops, often a minor/major tonic flip.
+- **Listeners:** comment likes go to sad/emotional (about 30%) and night-driving (about 28%) comments; the most-liked comments quote the chorus or thank the sampled artist; quoted timestamps fall on switches (vocal-alone moment before a drop, vocal leaving for an instrumental drop, bass-only breaks).
+- **Why it spread:** familiar source songs (one original had 44.9M views on its own), tracks premiered as unreleased "ID"s inside long night-drive mixes with fans asked which to release, and a consistent series with night-drive visuals.
+- **Not measurable reliably:** kick vs snare placement on the drum stem; hook repeat counts over short chord loops. Do not claim these.
+- Recipe: `prompts/wave-vocal-v7.md`.

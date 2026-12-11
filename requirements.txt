@@ -1,3 +1,5 @@
 numpy
 scipy
 librosa>=0.10
+essentia   # for scripts/stemlab.py
+demucs     # stem separation (installs PyTorch)
