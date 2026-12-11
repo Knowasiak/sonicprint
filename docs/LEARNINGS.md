@@ -55,3 +55,12 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - Look at your own audio before theorising. Local source files plus a catalogue of views were enough for a real analysis in about two minutes of compute.
 - Test one track end to end before running the batch; a bug failed all 51 tracks on the first run.
 - Report what the data did not show. It is the most useful finding.
+
+## 9. Why the first Suno prompt produced a 5/10 song (and the fix)
+- **Full energy arrived at 1:17, not 0:16.** The lyrics had an 8-bar instrumental intro, a 4-line verse and a pre-chorus before the first chorus. Suno follows lyric order literally and a two-bar line takes about 7 s, so the drop landed at about 75 s. **Count lines before the first [Chorus].** Aim for the first drop at 0:15-0:30.
+- **Form is a shared template, not the differentiator.** Across 51 tracks, hits and misses had the same form: bass in at about 0:16, 2-3 drops of about 48 s, 2 breaks of about 18 s, first break at about 1:05-1:20. The three biggest tracks began with the vocal at second 0 and no bass for 14-30 s, and kept the vocal in the drops. Copy the template; win on the hook, the vocal and the emotion.
+- **Too many tags average out.** A 30-descriptor style box with conflicting words ("restrained drums" and "hard drop") gives a generic mix. Use about 12 priority tags, genre first.
+- **Long bracket notes get ignored or sung.** Use short tags: `[Verse 1]`, `[Chorus]`, `[Break]`, `[Bridge - whisper]`.
+- **Generic lyrics sound like slop.** Use concrete images and one short, repeatable hook line with an open vowel, not "streetlights and rain".
+- **Audio fidelity is partly the model.** Expect to regenerate 10 times, extract stems, keep the vocal and rebuild weak drums and bass by hand.
+- **Measure outputs.** `scripts/check_song.py` compares a generated track with the template (when bass arrives, drop and break lengths, loudness). It cannot judge whether a hook is good; a human listen decides that.

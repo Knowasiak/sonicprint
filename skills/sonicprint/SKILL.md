@@ -14,13 +14,14 @@ Turn "make something like this artist" into measured facts plus an original brie
 4. **Read `report.md`.** Note medians for tempo (raw and 120-180 fold), key counts, LUFS, length, time to full energy, high-energy share, centroid, band shares. Tempo is rough and often half or double time. Key has a confidence score.
 5. **Be honest about statistics.** Many features, small n: expect about 5% of them to look significant by chance. Say which findings are weak. In the reference run, only louder masters correlating with fewer views was meaningful; the rest was noise.
 6. **Write the fingerprint in words,** keeping only traits shared by most top tracks.
-7. **Write the Suno brief** (see `prompts/wave-vocal-example.md`):
+7. **Write the Suno brief** (see `prompts/wave-vocal-v2.md`). Time the lyrics: a two-bar line is about 7 s, and the first [Chorus] must arrive by 0:15-0:30. Use short tags only and about 12 style tags:
    - Style of Music: genre, tempo as a soft hint, key as a soft hint, vocal character, mix character, structure hint.
    - Lyrics: original words with bracketed structure tags for energy and vocal closeness.
    - Exclude styles: what to avoid.
    - Settings: Weirdness about 30%, Style influence about 75%, generate 8-10 versions.
-8. **Hook design:** two short lines, repeated; bittersweet tone; chorus returns four times; outro returns to the intro so it loops.
-9. **Release checklist:** paid Suno plan, download through Suno, add human work for copyright, master to about -9 to -10 LUFS, disclose AI use to the distributor and YouTube, upload private first.
+8. **Check the output:** `python scripts/check_song.py song.mp3`. Fix anything marked FIX (usually the drop arriving late). Only a human listen judges the hook.
+9. **Hook design:** two short lines, repeated; bittersweet tone; chorus returns four times; outro returns to the intro so it loops.
+10. **Release checklist:** paid Suno plan, download through Suno, add human work for copyright, master to about -9 to -10 LUFS, disclose AI use to the distributor and YouTube, upload private first.
 
 ## Hard rules
 - Never put artist names, lyrics, or voice imitation in the prompt. Describe the sound instead.
@@ -30,4 +31,4 @@ Turn "make something like this artist" into measured facts plus an original brie
 - Do not claim a track or channel "is AI" from metadata alone; say "looks like" and list the signs.
 
 ## References in this repo
-`docs/WORKFLOW.md` (steps), `docs/LEARNINGS.md` (findings, gotchas, rights), `prompts/wave-vocal-example.md` (worked example).
+`docs/WORKFLOW.md` (steps), `docs/LEARNINGS.md` (findings, gotchas, rights), `prompts/wave-vocal-v2.md` (worked example), `scripts/check_song.py`, `scripts/make_seed_hook.py`.
