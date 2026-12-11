@@ -10,7 +10,7 @@ Written 10 Dec 2026 by SkuixStudios after measuring 51 tracks by one wave produc
 ## 2. What the fingerprint looked like (one wave producer, n = 51)
 | Measure | Top 10 by views | Note |
 |---|---|---|
-| Tempo | median about 129 BPM (136 and 129 most common in the top 20) | wave is usually felt in half-time, about 65-72 BPM |
+| Tempo | median about 129 BPM (136 and 129 most common in the top 20) | tempo is rough; whether the feel is half-time was not measured |
 | Key | C# minor most common at the top | 70% of all tracks were minor, so minor alone says nothing |
 | Length | about 3 min 20 s | |
 | Time to full energy | about 17 s | the #1 track took about 31 s |
@@ -78,7 +78,15 @@ Read-only signs: no artist credits, invented-sounding track titles, no footage c
 - Full worked panel: `prompts/wave-vocal-v4.md`.
 
 ## 12. Suno cannot read a timing table: write bars into the tags
-- Suno only sees the pasted text. Clock times ("0:15") and a table of timings do nothing. What it can use: section order, words in the tag, **bar counts** (`[Intro | 2 bars, ...]`), and the number of lyric lines in a section.
+- (Corrected in section 13: bar counts did not control timing.) Suno only sees the pasted text. Clock times ("0:15") and a table of timings do nothing. What it can use: section order, words in the tag, **bar counts** (`[Intro | 2 bars, ...]`), and the number of lyric lines in a section.
 - **Calibration from our first song:** 8 bars intro + 4 verse lines + 2 pre-chorus lines (about 20 bars) put full energy at 1:17, so about 3.85 s per bar, about 7.7 s per two-bar lyric line (a half-time feel). One data point: verify on every result.
 - To start the beat at about 15 s, put only about 4 bars before the first chorus and write "beat and bass hit on beat one" in the chorus tag. Put the build-up cue inside the last bar of the verse tag.
 - **Segmented build (most reliable):** generate the first section as its own clip, then Extend with the next lyrics. Each segment's length is under your control. Full panel and steps: `prompts/wave-vocal-v4.md`.
+
+## 13. v4 failed twice: EDM vocabulary and wrong timing (reported after listening)
+- **Genre words decide the genre.** A prompt full of "build-up, riser, snare roll, reverse cymbal swell, crash splash, drop" with a 136 BPM tempo and no trap words produced house/dubstep/EDM background music. For wave or dark melodic trap use trap words: `trap drums`, `heavy 808 with slides`, `rolling hi-hats`, `ambient pads`, `glassy pluck melody`, `dark melodic trap`. Avoid EDM section words in the lyric panel (use Verse, Chorus, Break, Pre-Chorus, Bridge, Outro and say what the 808, hats and vocal do).
+- **Name the offenders in Exclude** (`EDM, house, dubstep, four on the floor, festival drop`), and make sure the positive prompt does not accidentally ask for them. Keep the list short.
+- **Timing:** bar counts in tags did nothing. With two lyric lines before the beat the beat arrived at 32 s, so a line is about 16 s in that run. Put one line before the beat for about 15 s, or build in segments with Extend. Treat any line-length figure as one data point and check every result.
+- **Drum measurement was inconclusive:** clap/snare about once per 2 beats at the raw tempo, hats about one per beat, but the kick cannot be separated from 808 bass notes by band filtering, so we cannot say half-time vs backbeat. The earlier claim that wave is "felt in half-time" was an assumption, not a measurement.
+- **Let audio define the genre:** upload a seed beat (`scripts/make_seed_hook.py outdir 140 --beat`) as the audio reference, so the groove is not left to words.
+- Sources for tag vocabulary: community guides recommend 4-15 priority tags, genre first, and pairing an exclusion with a positive replacement; a dark melodic trap example is `Dark melodic trap, reflective late-night mood, gritty lead vocal, ambient pads, strong chorus lift` with `acoustic guitar, EDM drop, comedy vocals` excluded. These are secondary sources written for various Suno versions; test them.

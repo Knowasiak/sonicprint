@@ -27,9 +27,9 @@ Outputs `sonicprint-out/features.csv`, `summary.json` and `report.md`.
 | `skills/sonicprint/SKILL.md` | Claude skill (copy the folder to `~/.claude/skills/`) |
 | `docs/WORKFLOW.md` | the 10-step process |
 | `docs/LEARNINGS.md` | findings, measurement gotchas, Suno tips, rights and platform notes |
-| `prompts/wave-vocal-v4.md` | a worked, timed Suno prompt (intimate female-vocal wave) |
+| `prompts/wave-vocal-v5.md` | a worked, timed Suno prompt (intimate female-vocal wave) |
 | `scripts/check_song.py` | compares a generated song with the template |
-| `scripts/make_seed_hook.py` | renders seed melodies to upload to Suno |
+| `scripts/make_seed_hook.py` | renders seed hooks, with `--beat` a trap groove, to upload to Suno |
 
 ## Rules this project follows
 - No artist names in prompts. Describe the sound.
